@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption & Supplies Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="dashboard-header">
+    <h1>🐾 Pet Adoption & Pet Supplies Portal</h1>
+    <form method="POST" action="/user_search" class="search-form">
+        <input type="text" name="keyword" placeholder="Search pets, supplies, brands, models">
+        <button type="submit">Search</button>
+    </form>
+    <a href="/view_cart" class="cart-btn">View Cart</a>
+    <a href="/my_orders" class="cart-btn">My Orders</a>
+    <a href="/user_logout" class="cart-btn">Logout</a>
+</div>
+
+<div class="product-grid">
+{% for product in products %}
+<div class="product-card">
+    <img src="{{ url_for('static', filename='images/' + product[6]) }}" style="width:220px;height:160px;object-fit:cover;">
+    <div class="product-info">
+        <h3>{{ product[1] }}</h3>
+        <p><strong>Brand:</strong> {{ product[2] }}</p>
+        <p><strong>Model:</strong> {{ product[3] }}</p>
+        <p class="price">₹{{ product[5] }}</p>
+        <div class="card-buttons">
+            <a href="/user_view_item/{{ product[0] }}" class="view-btn">View Details</a>
+            <a href="/add_to_cart/{{ product[0] }}" class="cart-add-btn">Add To Cart</a>
+        </div>
+    </div>
+</div>
+{% endfor %}
+</div>
+</body>
+</html>

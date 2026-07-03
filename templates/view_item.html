@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Pet Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Item Details</h2>
+    <p><strong>ID:</strong> {{ product[0] }}</p>
+    <p><strong>Item Name:</strong> {{ product[1] }}</p>
+    <p><strong>Brand Name:</strong> {{ product[2] }}</p>
+    <p><strong>Model Number:</strong> {{ product[3] }}</p>
+    <p><strong>Description / Details:</strong> {{ product[4] }}</p>
+    <p><strong>Price / Adoption Fee:</strong> ₹{{ product[5] }}</p>
+
+    {% if product[6] %}
+        <img src="{{ url_for('static', filename='images/' + product[6]) }}" width="200">
+    {% else %}<p>No Image Available</p>{% endif %}
+
+    <br><br><a href="{{ url_for('item_listing') }}">Back to Listing</a>
+</body>
+</html>

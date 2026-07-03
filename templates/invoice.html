@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: white;
+            color: #222;
+        }
+
+        .invoice-container {
+            width: 90%;
+            margin: 30px auto;
+            padding: 25px;
+            border: 1px solid #ddd;
+        }
+
+        .invoice-title {
+            text-align: center;
+            color: #4f46e5;
+            font-size: 34px;
+            margin-bottom: 25px;
+        }
+
+        .invoice-info p {
+            font-size: 15px;
+            margin: 8px 0;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        .invoice-table th {
+            background: #4f46e5;
+            color: white;
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .invoice-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .invoice-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .total-box {
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        .total-box h3 {
+            color: #16a34a;
+            font-size: 24px;
+        }
+
+        .invoice-buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .print-btn,
+        .back-orders-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: none;
+            background: #10b981;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .back-orders-btn {
+            background: #4f46e5;
+            margin-left: 10px;
+        }
+
+        .invoice-footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #666;
+        }
+
+        @media print {
+            .invoice-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="invoice-container">
+
+    <h1 class="invoice-title">Invoice</h1>
+
+    <div class="invoice-info">
+        <p><b>Order ID:</b> {{ order[0] }}</p>
+        <p><b>Payment ID:</b> {{ order[3] }}</p>
+        <p><b>Date:</b> {{ order[5] }}</p>
+    </div>
+
+    <table class="invoice-table">
+        <tr>
+            <th>Image</th>
+            <th>Product</th>
+            <th>Price</th>
+        </tr>
+
+        {% for item in items %}
+        <tr>
+            <td>
+                <img src="/static/images/{{ item[5] }}" class="invoice-img">
+            </td>
+            <td>{{ item[3] }}</td>
+            <td>Rs. {{ item[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="total-box">
+        <h3>Total Amount: Rs. {{ order[4] }}</h3>
+    </div>
+
+    {% if not pdf_mode %}
+    <div class="invoice-buttons">
+        <a href="#" class="print-btn" onclick="window.print(); return false;">
+            Print Invoice
+        </a>
+
+        <a href="{{ url_for('my_orders') }}" class="back-orders-btn">
+            Back to Orders
+        </a>
+    </div>
+    {% endif %}
+
+    <div class="invoice-footer">
+        <p>Thank you for shopping with us.</p>
+    </div>
+
+</div>
+
+</body>
+</html>

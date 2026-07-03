@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Pet Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Update Pet Supply / Adoption Item</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Item Name:</label><br>
+        <input type="text" name="product_name" value="{{ product[1] }}" required><br><br>
+
+        <label>Brand Name:</label><br>
+        <input type="text" name="brand_name" value="{{ product[2] }}" required><br><br>
+
+        <label>Model Number:</label><br>
+        <input type="text" name="model_number" value="{{ product[3] }}" required><br><br>
+
+        <label>Description / Details:</label><br>
+        <textarea name="description" required>{{ product[4] }}</textarea><br><br>
+
+        <label>Price / Adoption Fee:</label><br>
+        <input type="number" name="price" step="0.01" value="{{ product[5] }}" required><br><br>
+
+        <label>Current Image:</label><br>
+        {% if product[6] %}
+            <img src="{{ url_for('static', filename='images/' + product[6]) }}" width="120"><br><br>
+        {% else %}No Image<br><br>{% endif %}
+
+        <label>Upload New Image:</label><br>
+        <input type="file" name="image"><br><br>
+
+        <button type="submit">Update Item</button>
+    </form>
+
+    <br><a href="{{ url_for('item_listing') }}">Back to Listing</a>
+</body>
+</html>

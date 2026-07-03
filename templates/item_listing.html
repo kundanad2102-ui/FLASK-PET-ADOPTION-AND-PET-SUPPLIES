@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pet Item Listing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Pet Adoption & Supplies Listing</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}<p style="color:green;">{{ message }}</p>{% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <a href="{{ url_for('add_item') }}">Add New Item</a><br><br>
+
+    <form method="POST">
+        <input type="text" name="keyword" placeholder="Search item, brand, model, details" value="{{ keyword }}">
+        <button type="submit">Search</button>
+    </form><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th><th>Image</th><th>Item Name</th><th>Brand Name</th><th>Model Number</th><th>Description</th><th>Price</th><th>Actions</th>
+        </tr>
+        {% for product in products %}
+        <tr>
+            <td>{{ product[0] }}</td>
+            <td>
+                {% if product[6] %}
+                    <img src="{{ url_for('static', filename='images/' + product[6]) }}" width="100">
+                {% else %}No Image{% endif %}
+            </td>
+            <td>{{ product[1] }}</td>
+            <td>{{ product[2] }}</td>
+            <td>{{ product[3] }}</td>
+            <td>{{ product[4] }}</td>
+            <td>₹{{ product[5] }}</td>
+            <td class="action-links">
+              <a href="/view_item/{{ product[0] }}" class="view-link">View</a><br>
+              <a href="/update_item/{{ product[0] }}" class="update-link">Update</a><br>
+              <a href="/delete_item/{{ product[0] }}" class="delete-link">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br><a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+</body>
+</html>

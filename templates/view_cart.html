@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="cart-container">
+
+    <h2>My Cart / Adoption Requests</h2>
+
+    {% if cart %}
+    <table class="cart-table" border="1" cellpadding="10">
+        <tr>
+            <th>Image</th>
+            <th>Item Name</th>
+            <th>Brand Name</th>
+            <th>Model Number</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in cart %}
+        <tr>
+            <td>
+                <img src="{{ url_for('static', filename='images/' ~ item.image) }}" class="cart-img">
+            </td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.brand_name }}</td>
+            <td>{{ item.model_number }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>
+                <a href="{{ url_for('remove_cart', product_id=item.id) }}" class="remove-btn">Remove</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+        <tr>
+            <td colspan="4"><b>Total</b></td>
+            <td colspan="2"><b>₹{{ total }}</b></td>
+        </tr>
+    </table>
+
+    <div class="cart-buttons">
+        <a href="/checkout" class="pay-btn">Proceed To Payment</a>
+        <a href="/user_dashboard" class="continue-btn">Continue Browsing</a>
+    </div>
+
+    {% else %}
+    <div class="empty-cart-box">
+        <p>Cart is Empty</p>
+        <a href="/user_dashboard" class="continue-btn">Continue Browsing</a>
+    </div>
+    {% endif %}
+
+</div>
+</body>
+</html>
+
